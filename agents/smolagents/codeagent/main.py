@@ -1,5 +1,6 @@
 from smolagents import CodeAgent, tool, DuckDuckGoSearchTool, Tool, FinalAnswerTool, VisitWebpageTool
 from model import model
+from monitoring import langfuse
 
 # agent = CodeAgent(tools=[DuckDuckGoSearchTool()], model=model)
 # agent.run(
@@ -97,7 +98,7 @@ agent = CodeAgent(
     model=model, max_steps=10, verbosity_level=2
 )
 
-agent.run(
+res = agent.run(
     """
     Give me the best playlist for a party at wayne's mansion.
     The party idea is a villain masquerade theme 
@@ -105,3 +106,6 @@ agent.run(
     """
 )
 
+print(res)
+
+langfuse.flush()
